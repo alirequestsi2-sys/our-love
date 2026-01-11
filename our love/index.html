@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <section class="hero">
+        <div class="stars" aria-hidden="true"></div>
+        <div class="hero-content">
+            <h1 class="birthday-title">Happy Birthday</h1>
+            <p class="subtitle">To the love of my life 💕</p>
+            <button class="cta-button" onclick="scrollToSection('about')">Let's Celebrate</button>
+        </div>
+        <div class="floating-hearts" aria-hidden="true"></div>
+    </section>
+
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2>Leticia you are...</h2>
+            <div class="qualities-grid">
+                <div class="quality-card">
+                    <span class="emoji">😊</span>
+                    <h3>The most beautiful girl</h3>
+                    <p>Her eyes glows in the darkness</p>
+                </div>
+                <div class="quality-card">
+                    <span class="emoji">🧠</span>
+                    <h3>The smartest girl</h3>
+                    <p>Her mind is brilliant and full of creativity</p>
+                </div>
+                <div class="quality-card">
+                    <span class="emoji">😭</span>
+                    <h3>The funniest girl</h3>
+                    <p>she is the funniest girl in the world</p>
+                </div>
+                <div class="quality-card">
+                    <span class="emoji">❤️</span>
+                    <h3>The love of my life</h3>
+                    <p>The One who makes my heart beat❤️ </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" class="section timeline-section">
+        <div class="container">
+            <h2>Our Story</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img src="first.jpg" alt="When we met">
+                        </div>
+                        <h3>When We Met</h3>
+                        <p>The day i texted you i knew it that you will be my forever</p>
+                        <span class="date">2025/2/21</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img src="confessed.jpg" alt="Our first adventure">
+                        </div>
+                        <h3>When I Confessed to you</h3>
+                        <p>In that day i knew it that you are the one for me</p>
+                        <span class="date">2025/3/28</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-image">
+                            <img src="anniversary.jpg" alt="Forever starts now">
+                        </div>
+                        <h3>Forever Starts Now</h3>
+                        <p>Today we celebrate you ❤️</p>
+                        <span class="date">🎂 Today</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2>Our Beautiful Memories</h2>
+            <div class="filter-controls">
+                <button class="filter-btn" data-filter="normal">Normal</button>
+                <button class="filter-btn" data-filter="vintage">Vintage</button>
+                <button class="filter-btn" data-filter="bw">B&amp;W</button>
+                <button class="filter-btn" data-filter="warm">Warm</button>
+                <button class="filter-btn" data-filter="cool">Cool</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="facetimepic.jpg" alt="Memory 1">
+                    <div class="overlay">when we facetime</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="ourfingers.jpg" alt="Memory 2">
+                    <div class="overlay">Our fingers</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="uskids.jpg" alt="Memory 3">
+                    <div class="overlay">Us when we were kids</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="us1.jpg" alt="Memory 4">
+                    <div class="overlay">Us❤️</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="us2.jpg" alt="Memory 5">
+                    <div class="overlay">Us❤️</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="us3.jpg" alt="Memory 6">
+                    <div class="overlay">Us❤️</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="memories" class="section memories-section">
+        <div class="container">
+            <h2>Our Memories</h2>
+            <div class="memories-grid" id="memoriesGrid">
+                <div class="memory-post" data-id="1">
+                    <img src="memory2.jpg" alt="Memory 1">
+                    <div class="memory-content">
+                        <div class="memory-header">
+                            <span class="memory-date">Jan 5, 2026</span>
+                        </div>
+                        <p class="memory-caption">Our moment together. 💕</p>
+                        <div class="memory-footer">
+                            <button class="like-btn" onclick="toggleLike(1)">
+                                <span class="heart">🤍</span>
+                            </button>
+                            <span class="like-count" id="likes-1">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-post" data-id="2">
+                    <img src="hereyes.jpg" alt="Memory 2">
+                    <div class="memory-content">
+                        <div class="memory-header">
+                            <span class="memory-date">2026/1/5</span>
+                        </div>
+                        <p class="memory-caption">Her beautiful eyes ❤️</p>
+                        <div class="memory-footer">
+                            <button class="like-btn" onclick="toggleLike(2)">
+                                <span class="heart">🤍</span>
+                            </button>
+                            <span class="like-count" id="likes-2">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-post" data-id="3">
+                    <img src="uswhenkids.jpg" alt="Memory 3">
+                    <div class="memory-content">
+                        <div class="memory-header">
+                            <span class="memory-date">Mar 28, 2026</span>
+                        </div>
+                        <p class="memory-caption">Us when we were kids🌟</p>
+                        <div class="memory-footer">
+                            <button class="like-btn" onclick="toggleLike(3)">
+                                <span class="heart">🤍</span>
+                            </button>
+                            <span class="like-count" id="likes-3">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="places" class="section places-section">
+        <div class="container">
+            <h2>Our Places</h2>
+            <div class="places-grid">
+                <div class="place-card">
+                    <div class="place-flag">🇮🇶</div>
+                    <h3>Iraq</h3>
+                    <p>Where I am, sending my Love to you.</p>
+                </div>
+                <div class="place-card">
+                    <div class="place-flag">🇩🇪</div>
+                    <h3>Germany</h3>
+                    <p>Where you are, receiving my Love.</p>
+                </div>
+            </div>
+            <div id="map" class="map"></div>
+            <p class="places-note">Long distance now, together soon.</p>
+        </div>
+    </section>
+
+    <section id="lyrics" class="section lyrics-section">
+        <div class="container">
+            <div class="spotify-card">
+                <div class="spotify-header">
+                    <span class="spotify-label">Our song❤️</span>
+                    <svg class="spotify-logo" viewBox="0 0 24 24" fill="#1DB954">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.659.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.599-.12-.42.061-.799.479-.899 4.503-1.066 8.325-.63 11.566 1.348.359.221.54.659.301 1.02-.24.359-.659.476-1.021.271l.541-.313zm1.44-3.3c-.301.429-.819.606-1.319.314-3.182-1.974-8.142-2.557-11.958-1.417-.479.122-1.04-.205-1.161-.667-.12-.486.205-1.007.666-1.128 4.111-1.271 9.588-.638 13.196 1.639.479.301.721.922.419 1.439-.299.421-.922.599-1.421.283l.357-.196zm.882-3.354c-3.872-2.437-10.261-2.437-14.148 0-.479.301-1.04-.064-1.149-.547-.109-.528.3-.989.779-1.101 4.308-2.529 11.452-2.529 15.856 0 .479.099 1.099.512 1.202.999.101.527-.299 1.106-.779 1.202z"/>
+                    </svg>
+                </div>
+                <div class="spotify-body">
+                    <div class="song-cover">
+                        <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop" alt="Apocalypse Album Art">
+                    </div>
+                    <div class="song-info">
+                        <p class="song-title">Apocalypse</p>
+                        <p class="song-artist">Cas</p>
+                    </div>
+                </div>
+                <div class="lyrics-content">
+                    <p class="lyric-highlight">"Your lips, my lips<br>Apocalypse"</p>
+                    <p class="lyric-context">This song reminds me of how I feel when we call<br>like every moment with you is the end and beginning of everything.</p>
+                </div>
+                <div class="spotify-footer">
+                    <a href="https://open.spotify.com/search/Cas%20Apocalypse" target="_blank" class="spotify-link">🎵 Listen on Spotify</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="spotlight" class="section spotlight-section">
+        <div class="container spotlight-container">
+            <div class="spotlight-left">
+                <div class="additional-box">You're the reason I believe in soulmates. Happy Birthday to the most amazing person I know, thank you for choosing me</div>
+            </div>
+            <div class="spotlight-center">
+                <div class="spotlight-caption-box">
+                    <div class="from-line">From: <strong>Ali</strong></div>
+                    <div class="to-line">To: <strong>the most good-looking girl in the world, Leticia</strong></div>
+                </div>
+                <div class="photo-wrap">
+                    <img src="angel.jpg" alt="Leticia" class="spotlight-photo">
+                    <div class="pin-heart">❤</div>
+                </div>
+                <div class="reasons-header">Reasons Why I Love You</div>
+                <div class="love-reasons-grid">
+                    <div class="love-reason-box">Your smile brightens my darkest days</div>
+                    <div class="love-reason-box">You laugh at my silly jokes</div>
+                    <div class="love-reason-box">You believe in my dreams</div>
+                    <div class="love-reason-box">Your kindness inspires me</div>
+                    <div class="love-reason-box">You make every moment feel special</div>
+                    <div class="love-reason-box">You support me even from this distance</div>
+                    <div class="love-reason-box">Your curiosity to tell you what happened in my day</div>
+                    <div class="love-reason-box">How caring you are</div>
+                    <div class="love-reason-box">how strong you are</div>
+                    <div class="love-reason-box">How we understand each other</div>
+                    <div class="love-reason-box">Your intelligence that makes me stunned</div>
+                    <div class="love-reason-box">The way you make me feel safe and loved</div>
+                    <div class="love-reason-box">Your passion for life and adventure</div>
+                    <div class="love-reason-box">How you always know what to say</div>
+                    <div class="love-reason-box">Your beautiful eyes that light up when you smile</div>
+                    <div class="love-reason-box">The sound of your laughter that fills my heart</div>
+                    <div class="love-reason-box">Your dedication to your goals and dreams</div>
+                    <div class="love-reason-box">How you inspire me to be a better person</div>
+                    <div class="love-reason-box">Your warm hugs that make everything better</div>
+                    <div class="love-reason-box">The way you understand my silence</div>
+                    <div class="love-reason-box">Your creativity in everything you do, especially drawing</div>
+                    <div class="love-reason-box">How you make ordinary moments extraordinary</div>
+                    <div class="love-reason-box">Your kindness towards strangers</div>
+                    <div class="love-reason-box">The way you dance when no one's watching</div>
+                    <div class="love-reason-box">Your love for animals and nature</div>
+                    <div class="love-reason-box">How you make me laugh even on bad days</div>
+                    <div class="love-reason-box">Your strength in facing challenges</div>
+                    <div class="love-reason-box">The way you say my name</div>
+                    <div class="love-reason-box">Your thoughtful surprises</div>
+                    <div class="love-reason-box">Because you complete me in every way</div>
+                    <div class="love-reason-box">Your loyalty and trust</div>
+                    <div class="love-reason-box">How you make me feel like the luckiest person</div>
+                    <div class="love-reason-box">Your grace in everything you do</div>
+                    <div class="love-reason-box">The way you light up any room you enter</div>
+                    <div class="love-reason-box">Your patience with my attitude</div>
+                    <div class="love-reason-box">How you make distance feel less</div>
+                    <div class="love-reason-box">Your beautiful soul that shines through</div>
+                    <div class="love-reason-box">The way you make my heart race</div>
+                    <div class="love-reason-box">Your wisdom beyond your years</div>
+                    <div class="love-reason-box">How you make every day an adventure</div>
+                </div>
+                <div class="song-card">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=64&h=64&fit=crop" alt="Song logo" class="song-thumb">
+                    <div class="song-meta">
+                        <div class="song-name">Böyle sever</div>
+                        <div class="song-artist">Kahraman deniz</div>
+                    </div>
+                    <a href="https://open.spotify.com/track/7hU3H2id2pBVawD7e3zd8N?si=PwpkUvEsSb-Xjeyl83WP7w" target="_blank" class="spotify-btn">Listen on Spotify</a>
+                </div>
+            </div>
+            <div class="spotlight-right">
+                <div class="additional-box">Distance can't destroy our love. From Iraq to Germany, my heart is always with you. Celebrating you today and every day</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="love-note" class="section love-note-section">
+        <div class="container">
+            <div class="love-note-card">
+                <h2>A Message For You</h2>
+                <p class="love-message">
+                    My dear leticia,<br><br>
+                    Today is a celebration of the most amazing person I know (who is you!). 
+                    From the first moment we met to this very day, you've made my life 
+                    more beautiful, more meaningful, and more full of love.<br><br>
+                    Thank you for being my partner, my best friend, and my greatest joy. 
+                    Here's to celebrating YOU today and every day.<br><br>
+                    With all my love,<br>
+                    Ali 💕
+                </p>
+                <div class="signature">✨ Happy Birthday ✨</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="countdown" class="section countdown-section">
+        <div class="container">
+            <h2>Countdown to forever (To your Birthday)</h2>
+            <div class="countdown" id="countdown-timer">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">0</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">0</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">0</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">0</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="music-player">
+        <div class="player-content">
+            <div class="player-info">
+                <span class="music-sign">🎵</span>
+                <img src="takemeback.jpg" alt="Album Art" class="album-art">
+                <div class="song-info">
+                    <span class="song-title">The Nights We Met</span>
+                    <span class="song-artist">Lord Huron</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="play-btn" id="playBtn" onclick="togglePlay()">
+                    <span id="playIcon">▶️</span>
+                </button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="currentTime">0:00</span>
+                <input type="range" id="progressBar" class="progress-bar" min="0" max="100" value="0" onchange="seek()" oninput="seek()">
+                <span class="time" id="duration">0:00</span>
+            </div>
+        </div>
+        <audio id="audioPlayer" preload="metadata">
+            <source src="Lord Huron - The nights we met (lyrics).mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <footer class="footer">
+        <p>Made with ❤️ for the love of my life</p>
+        <div class="footer-image-container">
+            <img src="me.jpg" alt="Ali" class="footer-image">
+        </div>
+        <p class="year">2026</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
